@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'ma.bros'
+version = '0.0.1-SNAPSHOT'
+description = 'Ai Customer Support'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+    // optional but safe if you ever use newer milestones
+    maven { url 'https://repo.spring.io/milestone' }
+}
+
+dependencyManagement {
+    imports {
+        // 🔥 Spring AI BOM – controls all spring-ai versions
+        mavenBom "org.springframework.ai:spring-ai-bom:1.0.0-M6"
+    }
+}
+
+dependencies {
+    // --- Spring Boot core ---
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // --- Database + Postgres driver ---
+    implementation 'org.postgresql:postgresql:42.7.3'
+
+    // --- Spring AI: LOCAL embeddings (Transformers) ---
+    implementation 'org.springframework.ai:spring-ai-transformers-spring-boot-starter'
+
+    // --- Spring AI: OpenAI-compatible (Groq uses this) ---
+    implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter'
+
+    // --- Apache Tika (PDF / DOCX text extraction) ---
+    implementation 'org.apache.tika:tika-core:2.9.2'
+    implementation 'org.apache.tika:tika-parsers-standard-package:2.9.2'
+
+    // --- Lombok (optional) ---
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // --- Tests ---
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
