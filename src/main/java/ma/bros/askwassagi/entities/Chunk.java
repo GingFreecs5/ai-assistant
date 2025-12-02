@@ -12,7 +12,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.Array;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -38,8 +37,7 @@ public class Chunk {
     private Integer chunkIndex;
 
     private String pageReference;
-
     @JdbcTypeCode(SqlTypes.VECTOR)
-    @Array(length = 1536)
+    @Column(columnDefinition = "vector(1536)")
     private float[] embedding;
 }

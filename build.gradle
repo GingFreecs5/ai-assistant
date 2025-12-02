@@ -41,6 +41,8 @@ dependencies {
 
     // --- Database + Postgres driver ---
     implementation 'org.postgresql:postgresql:42.7.3'
+    // --- Hibernate utilities (pgvector type mapping) ---
+    implementation 'io.hypersistence:hypersistence-utils-hibernate-63:3.7.2'
 
     // --- Spring AI: LOCAL embeddings (Transformers) ---
     implementation 'org.springframework.ai:spring-ai-transformers-spring-boot-starter'
@@ -55,6 +57,7 @@ dependencies {
     // --- Lombok (optional) ---
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
+
 
     // --- Tests ---
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
