@@ -18,8 +18,11 @@ public class ChatService {
         this.chatClient = chatClient;
     }
 
-    public ChatResponseDto ask(String question) {
-        List<Chunk> chunks = ragSearchService.findRelevantChunks(question, 5);
+    public ChatResponseDto ask(Long orgId, String question) {
+        if (orgId == null) {
+            throw new IllegalArgumentException("Organization id is required for scoped search");
+        }
+        List<Chunk> chunks = ragSearchService.findRelevantChunks(question, orgId, 5);
 
         String context = chunks.stream()
                 .map(Chunk::getContent)

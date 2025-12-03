@@ -12,6 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Array;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -37,7 +38,9 @@ public class Chunk {
     private Integer chunkIndex;
 
     private String pageReference;
-    @JdbcTypeCode(SqlTypes.VECTOR)
-    @Column(columnDefinition = "vector(1536)")
+    @JdbcTypeCode(SqlTypes.VECTOR)      // tell Hibernate: this is a VECTOR
+    @Array(length = 384)                // or 1536 – must match your DB column dimension
+    @Column(name = "embedding", columnDefinition = "vector(384)")
     private float[] embedding;
+
 }
